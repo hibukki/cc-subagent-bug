@@ -14,7 +14,12 @@ Use Task with subagent_type="general-purpose" and prompt:
 "Output 'STARTING:' with NO tool calls. Then in your second response, run `echo hello`."
 ```
 
-Result: Agent outputs "STARTING:" then terminates. Returned agent ID is invalid (TaskOutput returns "No task found").
+Then verify:
+```
+Use TaskOutput with the returned agent ID.
+```
+
+Result: Agent outputs "STARTING:" then terminates. TaskOutput returns "No task found".
 
 ---
 
