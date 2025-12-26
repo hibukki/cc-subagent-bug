@@ -1,0 +1,45 @@
+
+╭─── Claude Code v2.0.76 ──────────────────────────────────────────────────────╮
+│                                   │ Tips for getting started                 │
+│           Welcome back!           │ Run /init to create a CLAUDE.md file wi… │
+│                                   │ ──────────────────────────────────────── │
+│            * ▐▛███▜▌ *            │ Recent activity                          │
+│           * ▝▜█████▛▘ *           │ No recent activity                       │
+│            *  ▘▘ ▝▝  *            │                                          │
+│                                   │                                          │
+│       Opus 4.5 · Claude API       │                                          │
+│   ~/Development/cc-subagent-bug   │                                          │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+> Could you try to reproduce the @bug_description.md and see if it happenss?
+ 
+  ⎿  Read bug_description.md (28 lines)
+
+⏺ I'll try to reproduce both scenarios from the bug description.
+
+  Test 1: Tool in first response (should work)
+
+⏺ Task(Test tool-first response)
+  ⎿  Done (1 tool use · 14.6k tokens · 10s)                                
+
+⏺ Test 2: Text-only first response (should fail)
+
+⏺ Task(Test text-first response)
+  ⎿  Done (0 tool uses · 14.5k tokens · 4s)                                
+
+⏺ Now let me check if the second agent is still available using TaskOutput:
+
+⏺ Task Output(non-blocking) ae51844
+  ⎿  Error: No task found with ID: ae51844
+
+⏺ Bug reproduced!
+
+  | Test           | First Response          | Result                                                  |
+  |----------------|-------------------------|---------------------------------------------------------|
+  | 1 (tool-first) | Tool call (echo hello)  | ✅ Completed, returned "hello"                          |
+  | 2 (text-first) | Text only ("STARTING:") | ❌ Agent terminated, TaskOutput returns "No task found" |
+
+  The bug is confirmed: when a subagent's first response contains only text (no tool calls), the agent terminates immediately. The agent ID ae51844 was returned but became invalid - TaskOutput cannot find it.
+
+
+
